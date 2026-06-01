@@ -1,5 +1,5 @@
 import type Anthropic from "@anthropic-ai/sdk";
-import { anthropic, MODEL, SYSTEM_PROMPT } from "@/lib/anthropic";
+import { getAnthropic, MODEL, SYSTEM_PROMPT } from "@/lib/anthropic";
 import { retrieve, formatContext } from "@/lib/retrieval";
 import { tools, executeTool } from "@/lib/tools";
 
@@ -51,6 +51,8 @@ export async function POST(req: Request) {
       };
 
       try {
+        const anthropic = getAnthropic();
+
         // 1. Retrieve context for the latest question and surface it to the UI.
         const chunks = await retrieve(lastUser.content);
         send({

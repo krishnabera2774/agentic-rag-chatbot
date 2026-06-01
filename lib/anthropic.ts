@@ -1,10 +1,16 @@
 import Anthropic from "@anthropic-ai/sdk";
 
 /**
- * Shared Anthropic client. Reads ANTHROPIC_API_KEY from the environment.
- * Instantiated once per server process (module singleton).
+ * Lazily-created Anthropic client. The SDK constructor throws if
+ * ANTHROPIC_API_KEY is missing, and Next.js evaluates route modules during
+ * `next build` — so we defer construction until the first request. This keeps
+ * the build green and turns a missing key into a clean runtime error.
  */
-export const anthropic = new Anthropic();
+let _client: Anthropic | null = null;
+export function getAnthropic(): Anthropic {
+  if (!_client) _client = new Anthropic();
+  return _client;
+}
 
 /** The Claude model to use, overridable via env. */
 export const MODEL = process.env.ANTHROPIC_MODEL ?? "claude-opus-4-8";
