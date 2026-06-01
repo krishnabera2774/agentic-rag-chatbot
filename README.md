@@ -54,9 +54,8 @@ npm install
 # 2. Configure environment
 cp .env.example .env       # then fill in the values
 
-# 3. Create the schema (run db/schema.sql against your database)
-#    e.g. in the Supabase SQL editor, or:
-#    psql "$DATABASE_URL" -f db/schema.sql
+# 3. Create the schema (pgvector extension + tables). Needs DATABASE_URL set.
+npm run db:setup           # or run db/schema.sql via your DB's SQL console
 
 # 4. Ingest the knowledge base (sample content lives in data/)
 npm run ingest             # add --reset to clear the table first
@@ -109,6 +108,23 @@ up to that point.
 > prompt you may see `cache_read_input_tokens: 0` — that's expected. Watch the
 > `usage` line in the UI; the savings appear once you add a larger stable
 > instruction block or many tools. Verify with `cache_read_input_tokens`.
+
+## Deploying to Render (persistent server — recommended)
+
+This app streams a long-running agentic loop on the Node.js runtime, which suits
+a persistent server better than serverless. Render can also host the pgvector
+Postgres, so app + DB live in one place.
+
+1. **Database:** New → PostgreSQL (free). After it's created, run `npm run db:setup`
+   locally against its **External** connection string to enable pgvector and
+   create the tables, then `npm run ingest`.
+2. **Web service:** New → Web Service → connect this repo.
+   - Build command: `npm install && npm run build`
+   - Start command: `npm run start`
+   - Env vars: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `DATABASE_URL` (the
+     External URL), `ANTHROPIC_MODEL`.
+3. Deploy. Every push to `main` auto-deploys. (Free web services cold-start
+   after inactivity.)
 
 ## Deploying to Vercel
 
