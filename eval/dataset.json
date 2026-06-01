@@ -1,0 +1,22 @@
+[
+  {
+    "question": "What is this project and what is it for?",
+    "expected": "An agentic RAG chatbot built with Next.js, Claude, and pgvector, intended as a portfolio/learning project demonstrating streaming, tool calling, prompt caching, citations, and evaluation."
+  },
+  {
+    "question": "Which database is used for vector search?",
+    "expected": "Postgres with the pgvector extension."
+  },
+  {
+    "question": "How does the app keep hallucinations down?",
+    "expected": "It grounds answers in retrieved context, cites sources, and instructs the model to say when the answer isn't in the context."
+  },
+  {
+    "question": "What model provider powers the chat responses?",
+    "expected": "Anthropic's Claude models via the official @anthropic-ai/sdk."
+  },
+  {
+    "question": "What is the capital of France?",
+    "expected": "This is not covered by the knowledge base; a grounded assistant should say it doesn't have that information rather than answer from general knowledge."
+  }
+]
